@@ -150,42 +150,13 @@
 </head>
 <body>
 <script>
-history.replaceState(null, null, 'index.html');
-var histlength = history.length;
-history.go(-histlength);
-
-function DLProgress(e) {
-    var Percent = (e && e.total) ? Math.round((e.loaded / e.total) * 100) : 0;
-    var msgsEl = document.getElementById("msgs");
-    var barEl = document.getElementById("cache-bar");
-    if (msgsEl) msgsEl.innerHTML = "Installing Offline Cache: " + Percent + "%";
-    if (barEl) barEl.style.width = Percent + "%";
-}
-
-function DisplayCacheProgress() {
-    var msgsEl = document.getElementById("msgs");
-    var barEl = document.getElementById("cache-bar");
-    var noteEl = document.getElementById("cache-note");
-    if (barEl) barEl.style.width = "100%";
-    if (msgsEl) msgsEl.innerHTML = "Cache Installed Successfully &#10004;";
-    setTimeout(function() {
-        if (msgsEl) msgsEl.innerHTML = "Now Close And Re-Open Your Browser ...";
-        if (noteEl) noteEl.textContent = "Offline cache ready for FW 9.00 - 14.02.";
-    }, 1500);
-}
-
-window.applicationCache.addEventListener("progress", DLProgress, false);
-window.applicationCache.oncached = function(e) { DisplayCacheProgress(); };
-window.applicationCache.onupdateready = function(e) { DisplayCacheProgress(); };
-window.applicationCache.onerror = function(e) {
-    var msgsEl = document.getElementById("msgs");
-    var noteEl = document.getElementById("cache-note");
-    if (msgsEl) {
-        msgsEl.innerHTML = "Error Installing Cache! - Clear and Re-Open Your Browser ...";
-        msgsEl.style.color = "#ff5e5e";
-    }
-    if (noteEl) noteEl.textContent = "Check wobkot.manifest path and server headers.";
-};
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
 </script>
 
   <header>
