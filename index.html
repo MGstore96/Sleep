@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9.00 - 14.02 by SUREND GAME</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0b0b0e;
+    /* Ganti "background.png" dengan nama/path file PNG atau JPG kamu */
+    background-image:
+      linear-gradient(180deg, rgba(10, 12, 20, 0.55) 0%, rgba(10, 12, 20, 0.35) 50%, rgba(7, 8, 13, 0.75) 100%),
+      url("background.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #f4f4f5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .header {
+    width: 100%;
+    max-width: 900px;
+    padding: 16px 24px;
+    background: rgba(12, 14, 24, 0.78);
+    border: 1px solid rgba(245, 196, 81, 0.28);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .brand-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f5c451;
+    margin-bottom: 8px;
+  }
+
+  .title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+  }
+
+  .gold-line {
+    width: 140px;
+    height: 3px;
+    margin: 14px auto 0 auto;
+    background: linear-gradient(90deg, transparent, #f5c451, transparent);
+    border-radius: 2px;
+  }
+
+  .main-box {
+    width: 100%;
+    max-width: 680px;
+    padding: 40px 32px;
+    background: rgba(18, 18, 26, 0.84);
+    border: 1px solid rgba(245, 196, 81, 0.3);
+    border-top: 3px solid #f5c451;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  #msgs {
+    font-size: 26px;
+    font-weight: 600;
+    color: #f5c451;
+    line-height: 1.45;
+    margin-bottom: 24px;
+  }
+
+  .progress-track {
+    width: 100%;
+    max-width: 420px;
+    height: 6px;
+    margin: 0 auto 20px auto;
+    background: #23232c;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-bar {
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, #b8860b, #f5c451, #ffe08a);
+    border-radius: 10px;
+    position: absolute;
+    left: -40%;
+    animation: slide 1.5s ease-in-out infinite;
+  }
+
+  @keyframes slide {
+    0% { left: -40%; }
+    50% { left: 40%; }
+    100% { left: 100%; }
+  }
+
+  .fw-status {
+    font-size: 14px;
+    color: #cbd5e1;
+    letter-spacing: 0.5px;
+  }
+
+  .fw-status strong {
+    color: #ffffff;
+  }
+
+  .footer {
+    width: 100%;
+    max-width: 900px;
+    padding: 14px 20px;
+    background: rgba(12, 14, 24, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.8;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .footer a {
+    color: #f5c451;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 8px;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+    color: #ffe08a;
+  }
+
+  .credit {
+    color: #f4f4f5;
+    font-weight: 600;
+    margin: 0 6px;
+  }
+</style>
+</head>
+<body>
+<script>
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+
+function hideBar() {
+    var track = document.getElementById("progress-track");
+    if (track) track.style.display = "none";
+}
+
+function onScriptError() {
+    document.getElementById("msgs").innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+    document.getElementById("msgs").style.color = "#ff5e5e";
+    hideBar();
+}
+
+if (!isPS4) {
+    document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("msgs").innerHTML = "Only for PS4 with Firmware 9.00 to 14.02";
+        hideBar();
+    });
+} else {
+    if (window.applicationCache.status == '0') {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            window.location.replace("cache505.html");
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            window.location.replace("cache700.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cache.html");
+        } else {
+            document.addEventListener("DOMContentLoaded", () => {
+                document.getElementById("msgs").innerHTML = 'Unsupported Firmware: <span style="color: #ff5e5e;">' + fwVersion + '</span>';
+                hideBar();
+            });
+        }
+    } else {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            var script = document.createElement('script');
+            script.src = "505/exploit.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "700/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
+            script.src = "wobkot/main.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    var fwInfo = document.getElementById("fw-info");
+    if (fwInfo) {
+        fwInfo.innerHTML = isPS4 ? "Detected System Firmware: <strong>" + fwVersion + "</strong>" : "Device: <strong>Non-PS4 Browser</strong>";
+    }
+});
+</script>
+  <header>  </header>
+
+  <main class="main-box">
+    <h2 id="msgs">Loading GoldHEN... Please Wait</h2>
+    <div id="progress-track" class="progress-track">
+      <div class="progress-bar"></div>
+    </div>
+    <p id="fw-info" class="fw-status">Checking firmware version...</p>
+  </main>
+
+  <footer>
+  </footer>
+
+</body>
+</html>

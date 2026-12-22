@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" manifest="wobkot.manifest">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9.00 - 14.02 by SUREND GAME</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0b0b0e;
+    /* Ganti "background.png" sesuai nama/path file PNG atau JPG kamu */
+    background-image:
+      linear-gradient(180deg, rgba(10, 12, 20, 0.55) 0%, rgba(10, 12, 20, 0.35) 50%, rgba(7, 8, 13, 0.75) 100%),
+      url("background.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    color: #f4f4f5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .header {
+    width: 100%;
+    max-width: 900px;
+    padding: 16px 24px;
+    background: rgba(12, 14, 24, 0.78);
+    border: 1px solid rgba(245, 196, 81, 0.28);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .brand-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f5c451;
+    margin-bottom: 8px;
+  }
+
+  .title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+  }
+
+  .gold-line {
+    width: 140px;
+    height: 3px;
+    margin: 14px auto 0 auto;
+    background: linear-gradient(90deg, transparent, #f5c451, transparent);
+    border-radius: 2px;
+  }
+
+  .main-box {
+    width: 100%;
+    max-width: 680px;
+    padding: 40px 32px;
+    background: rgba(18, 18, 26, 0.84);
+    border: 1px solid rgba(245, 196, 81, 0.3);
+    border-top: 3px solid #f5c451;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  #msgs {
+    font-size: 26px;
+    font-weight: 600;
+    color: #f5c451;
+    line-height: 1.45;
+    margin-bottom: 24px;
+  }
+
+  .progress-track {
+    width: 100%;
+    max-width: 420px;
+    height: 8px;
+    margin: 0 auto 16px auto;
+    background: #23232c;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #b8860b, #f5c451, #ffe08a);
+    border-radius: 10px;
+    transition: width 0.25s ease;
+  }
+
+  .cache-note {
+    font-size: 14px;
+    color: #cbd5e1;
+    letter-spacing: 0.4px;
+  }
+
+  .footer {
+    width: 100%;
+    max-width: 900px;
+    padding: 14px 20px;
+    background: rgba(12, 14, 24, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.8;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .footer a {
+    color: #f5c451;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 8px;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+    color: #ffe08a;
+  }
+
+  .credit {
+    color: #f4f4f5;
+    font-weight: 600;
+    margin: 0 6px;
+  }
+</style>
+</head>
+<body>
+<script>
+history.replaceState(null, null, 'index.html');
+var histlength = history.length;
+history.go(-histlength);
+
+function DLProgress(e) {
+    var Percent = (e && e.total) ? Math.round((e.loaded / e.total) * 100) : 0;
+    var msgsEl = document.getElementById("msgs");
+    var barEl = document.getElementById("cache-bar");
+    if (msgsEl) msgsEl.innerHTML = "Installing Offline Cache: " + Percent + "%";
+    if (barEl) barEl.style.width = Percent + "%";
+}
+
+function DisplayCacheProgress() {
+    var msgsEl = document.getElementById("msgs");
+    var barEl = document.getElementById("cache-bar");
+    var noteEl = document.getElementById("cache-note");
+    if (barEl) barEl.style.width = "100%";
+    if (msgsEl) msgsEl.innerHTML = "Cache Installed Successfully &#10004;";
+    setTimeout(function() {
+        if (msgsEl) msgsEl.innerHTML = "Now Close And Re-Open Your Browser ...";
+        if (noteEl) noteEl.textContent = "Offline cache ready for FW 9.00 - 14.02.";
+    }, 1500);
+}
+
+window.applicationCache.addEventListener("progress", DLProgress, false);
+window.applicationCache.oncached = function(e) { DisplayCacheProgress(); };
+window.applicationCache.onupdateready = function(e) { DisplayCacheProgress(); };
+window.applicationCache.onerror = function(e) {
+    var msgsEl = document.getElementById("msgs");
+    var noteEl = document.getElementById("cache-note");
+    if (msgsEl) {
+        msgsEl.innerHTML = "Error Installing Cache! - Clear and Re-Open Your Browser ...";
+        msgsEl.style.color = "#ff5e5e";
+    }
+    if (noteEl) noteEl.textContent = "Check wobkot.manifest path and server headers.";
+};
+</script>
+
+  <header>
+  </header>
+
+  <main class="main-box">
+    <h2 id="msgs">Starting Cache Installation...</h2>
+    <div class="progress-track">
+      <div id="cache-bar" class="progress-bar"></div>
+    </div>
+  </main>
+
+  <footer>
+  </footer>
+
+</body>
+</html>
