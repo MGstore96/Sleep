@@ -1,87 +1,119 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+html {
+    background-color: #080809;
+    color: #ffffff;
+    text-align: center;
+    overflow: hidden;
 }
 
-/* Lapisan gradasi langsung tampil + background.png */
-html, body {
+body {
+    position: relative;
     width: 100%;
     height: 100vh;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
-    text-align: center;
-    color: #f8fafc;
+    background-color: #080809;
+    background-image: url("background.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transform: translateZ(0);
+    color: white;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-    background: 
-        linear-gradient(rgba(7, 19, 41, 0.55), rgba(3, 7, 18, 0.72)),
-        url("background.png") center center / cover no-repeat,
-        radial-gradient(circle at top center, #0f2e66 0%, #071329 55%, #030712 100%);
 }
 
 .wrapper {
     position: relative;
+    z-index: 1;
     width: 100%;
     height: 100vh;
-    padding-top: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 28px;
+    box-sizing: border-box;
 }
 
 .logo {
     display: block;
-    width: 96px;
+    width: 100px;
     height: auto;
     margin: 0 auto 12px auto;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
 }
 
 h1 {
-    font-size: 30px;
-    font-weight: 600;
-    color: #f1f5f9;
+    position: relative;
+    z-index: 1;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-weight: normal;
+    letter-spacing: 0;
+    font-size: 35px;
+    color: #ffffff;
     margin: 8px 0;
-    letter-spacing: 0.5px;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 2px 10px rgb(0, 0, 0);
+}
+
+a {
+    text-decoration: none;
 }
 
 hr {
-    width: 86%;
-    height: 1px;
+    width: 92%;
+    margin-left: auto;
+    margin-right: auto;
     border: 0;
-    margin: 14px auto;
-    background: linear-gradient(to right, transparent, #38bdf8, transparent);
+    height: 1px;
+    background: linear-gradient(to right, transparent, #76202f, #b52b43, #76202f, transparent);
 }
 
-/* Status Pesan - Terkunci Tepat di Tengah Layar */
 #msgs {
-    position: fixed;
+    position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 88%;
-    max-width: 760px;
-    padding: 28px 24px;
-    font-size: 28px;
-    font-weight: 600;
-    color: #e0f2fe;
-    background: rgba(15, 23, 42, 0.55);
-    border: 1px solid rgba(56, 189, 248, 0.28);
-    border-radius: 14px;
+    width: 90%;
+    margin: 0;
+    font-size: 30px;
     text-align: center;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    z-index: 2;
+}
+
+#msgs::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 380px;
+    height: 380px;
+    margin-top: -190px;
+    margin-left: -190px;
+    z-index: -1;
+    pointer-events: none;
 }
 
 .credits {
-    position: fixed;
+    position: absolute;
     bottom: 24px;
     left: 0;
+    right: 0;
     width: 100%;
-    font-size: 16px;
-    color: #94a3b8;
+    margin: 0;
+    font-size: 20px;
     text-align: center;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
 }
 
 .credits a {
-    color: #38bdf8;
-    text-decoration: none;
-    margin: 0 8px;
-    font-weight: 600;
+    color: #f31414;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+@media (orientation: portrait) {
+    body {
+        background-size: cover;
+    }
 }
