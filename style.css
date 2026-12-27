@@ -14,11 +14,10 @@ body {
     padding: 0;
     overflow: hidden;
     background-color: #080809;
-    background-image:
-        url("background.png");
-    background-position: center top, center top, center center;
+    background-image: url("background.png");
+    background-position: center center;
     background-repeat: no-repeat;
-    background-size: 100% 100%, 100% 100%, cover;
+    background-size: cover;
     transform: translateZ(0);
     color: white;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
@@ -53,7 +52,7 @@ h1 {
     font-weight: normal;
     letter-spacing: 0;
     font-size: 35px;
-    color: hwb(0 100% 0%);
+    color: #ffffff;
     margin: 8px 0;
     text-shadow: 0 2px 10px rgb(0, 0, 0);
 }
@@ -94,14 +93,17 @@ hr {
     margin-left: -190px;
     z-index: -1;
     pointer-events: none;
-    
 }
 
-
 .credits {
-    margin-top: 20px;
-    margin-bottom: 24px;
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    margin: 0;
     font-size: 20px;
+    text-align: center;
 }
 
 .credits a {
@@ -112,6 +114,6 @@ hr {
 
 @media (orientation: portrait) {
     body {
-        background-size: 100% 100%, 100% 780px, cover;
+        background-size: cover;
     }
 }
