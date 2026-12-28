@@ -1,6 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Exo+2:wght@300;500;700&display=swap");
+
+/* Tema "Aurora": biru malam, toska, dan ungu */
+:root {
+    --malam: #06111f;
+    --kaca: rgba(10, 30, 50, 0.6);
+    --toska: #3ef0d0;
+    --ungu: #9b7bff;
+    --teks: #eaf6ff;
+}
+
 html {
-    background-color: #080809;
-    color: #ffffff;
+    background-color: var(--malam);
+    color: var(--teks);
     text-align: center;
     overflow: hidden;
 }
@@ -13,14 +24,26 @@ body {
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #080809;
-    background-image: url("background.jpg");
+    background-color: var(--malam);
+    background-image: url("background.png");
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
     transform: translateZ(0);
-    color: white;
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: var(--teks);
+    font-family: "Exo 2", "Segoe UI", Arial, sans-serif;
+}
+
+/* Lapisan warna di atas gambar latar */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 15% 0%, rgba(62, 240, 208, 0.28), transparent 55%),
+        radial-gradient(ellipse at 85% 10%, rgba(155, 123, 255, 0.32), transparent 55%),
+        linear-gradient(to bottom, rgba(6, 17, 31, 0.45), rgba(6, 17, 31, 0.9));
 }
 
 .wrapper {
@@ -32,29 +55,28 @@ body {
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    padding-top: 28px;
+    padding-top: 36px;
     box-sizing: border-box;
 }
 
 .logo {
     display: block;
-    width: 100px;
+    width: 110px;
     height: auto;
-    margin: 0 auto 12px auto;
+    margin: 0 auto 14px;
     object-fit: contain;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
+    filter: drop-shadow(0 0 18px rgba(62, 240, 208, 0.55));
 }
 
 h1 {
     position: relative;
     z-index: 1;
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-    font-weight: normal;
-    letter-spacing: 0;
-    font-size: 35px;
-    color: #ffffff;
     margin: 8px 0;
-    text-shadow: 0 2px 10px rgb(0, 0, 0);
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--teks);
+    text-shadow: 0 0 24px rgba(155, 123, 255, 0.8);
 }
 
 a {
@@ -62,12 +84,12 @@ a {
 }
 
 hr {
-    width: 92%;
+    width: min(520px, 80%);
     margin-left: auto;
     margin-right: auto;
     border: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, #76202f, #b52b43, #76202f, transparent);
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--toska), var(--ungu), transparent);
 }
 
 #msgs {
@@ -77,11 +99,14 @@ hr {
     transform: translate(-50%, -50%);
     width: 90%;
     margin: 0;
-    font-size: 30px;
+    font-size: 28px;
+    font-weight: 300;
     text-align: center;
+    text-shadow: 0 2px 8px #000;
     z-index: 2;
 }
 
+/* Cincin cahaya berputar di belakang pesan */
 #msgs::after {
     content: "";
     position: absolute;
@@ -91,29 +116,60 @@ hr {
     height: 380px;
     margin-top: -190px;
     margin-left: -190px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px solid rgba(234, 246, 255, 0.08);
+    border-top-color: var(--toska);
+    border-bottom-color: var(--ungu);
+    box-shadow: 0 0 40px rgba(62, 240, 208, 0.15), inset 0 0 40px rgba(155, 123, 255, 0.15);
     z-index: -1;
     pointer-events: none;
+    animation: putar 9s linear infinite;
+}
+
+@keyframes putar {
+    to { transform: rotate(360deg); }
 }
 
 .credits {
     position: absolute;
     bottom: 24px;
-    left: 0;
-    right: 0;
-    width: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 92%;
+    box-sizing: border-box;
     margin: 0;
-    font-size: 20px;
+    padding: 10px 24px;
+    font-size: 18px;
     text-align: center;
+    background: var(--kaca);
+    border: 1px solid rgba(62, 240, 208, 0.3);
+    border-radius: 999px;
 }
 
 .credits a {
-    color: #f31414;
-    margin-left: 10px;
-    margin-right: 10px;
+    color: var(--toska);
+    margin: 0 10px;
 }
 
-@media (orientation: portrait) {
-    body {
-        background-size: cover;
+.credits a:hover,
+.credits a:focus-visible {
+    color: var(--ungu);
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 30px; }
+    #msgs { font-size: 22px; }
+    #msgs::after {
+        width: 280px;
+        height: 280px;
+        margin-top: -140px;
+        margin-left: -140px;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #msgs::after { animation: none; }
 }
