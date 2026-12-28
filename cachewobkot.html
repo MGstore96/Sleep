@@ -7,8 +7,8 @@
 <body>
 <script>
 history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
-function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
-function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ";setTimeout(function(){window.msgs.innerHTML="Re-Open Your Browser ...";},1500);}
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Menginstall Cache: " + Percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="Cache Berhasil Di Install ";setTimeout(function(){window.msgs.innerHTML="Buka Kembali Browser PS4 Anda ...";},1000);}
 window.applicationCache.addEventListener("progress",DLProgress,false);
 window.applicationCache.oncached=function(e){DisplayCacheProgress();};
 window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
@@ -17,7 +17,7 @@ window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Install
 <h1></h1>
 <hr>
 <br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Starting Cache Installation...</h1>
+<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Mendownload Cache Offline...</h1>
 <h1></h1>
 </body>
 </html>
