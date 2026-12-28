@@ -106,31 +106,6 @@ hr {
     z-index: 2;
 }
 
-/* Cincin cahaya berputar di belakang pesan */
-#msgs::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 380px;
-    height: 380px;
-    margin-top: -190px;
-    margin-left: -190px;
-    box-sizing: border-box;
-    border-radius: 50%;
-    border: 2px solid rgba(234, 246, 255, 0.08);
-    border-top-color: var(--toska);
-    border-bottom-color: var(--ungu);
-    box-shadow: 0 0 40px rgba(62, 240, 208, 0.15), inset 0 0 40px rgba(155, 123, 255, 0.15);
-    z-index: -1;
-    pointer-events: none;
-    animation: putar 9s linear infinite;
-}
-
-@keyframes putar {
-    to { transform: rotate(360deg); }
-}
-
 .credits {
     position: absolute;
     bottom: 24px;
@@ -162,14 +137,4 @@ hr {
 @media (max-width: 480px) {
     h1 { font-size: 30px; }
     #msgs { font-size: 22px; }
-    #msgs::after {
-        width: 280px;
-        height: 280px;
-        margin-top: -140px;
-        margin-left: -140px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #msgs::after { animation: none; }
 }
